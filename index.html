@@ -17,7 +17,7 @@ small{opacity:.85}
 const name=new URLSearchParams(location.search).get('to')||decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'');
 const who=name&&name!=='index.html'?name:'朋友';
 document.getElementById('to1').textContent=who+'，準備好未？';
-document.getElementById('to2').textContent=who+'，新年快樂！';
+document.getElementById('to2').innerHTML=who+'<br>新年快樂！';
 const blessings=['身體健康，心想事成，不勞而獲，無本生利！','新一年笑口常開，好運連連，事事順利！','願你2027眼裡有光，心裡有夢，步步高升！','財源廣進，平安喜樂，家人朋友都健康快樂！','新一年食得好、瞓得好、玩得開心，煩惱全走！','中六合彩頭獎，環遊世界唔使諗！'];
 document.getElementById('bless').innerHTML=blessings[Math.floor(Math.random()*blessings.length)].split('，').join('<br>');
 const c=document.getElementById('fw'),x=c.getContext('2d');let ps=[],rockets=[];
