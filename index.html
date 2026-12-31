@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027 新年驚喜</title><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{margin:0;min-height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 20%,#263b7a,#070b24 65%);color:#fff;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;text-align:center}
 canvas{position:fixed;inset:0}main{position:relative;z-index:2;min-height:100svh;padding-bottom:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-h1{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:clamp(38px,10vw,68px);margin:.15em 0;letter-spacing:.08em;background:linear-gradient(#fff8c9,#ffd54d 55%,#ff8f00);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(255,160,0,.45))}.year{font-size:clamp(56px,16vw,110px);font-weight:900;letter-spacing:.04em;background:linear-gradient(#fff7ae,#ffb300);-webkit-background-clip:text;color:transparent}
+h1{white-space:nowrap;font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:clamp(38px,10vw,68px);margin:.15em 0;letter-spacing:.08em;background:linear-gradient(#fff8c9,#ffd54d 55%,#ff8f00);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(255,160,0,.45))}.year{font-size:clamp(56px,16vw,110px);font-weight:900;letter-spacing:.04em;background:linear-gradient(#fff7ae,#ffb300);-webkit-background-clip:text;color:transparent}
 p{font-family:"Noto Serif TC",serif;font-size:clamp(19px,5.2vw,27px);line-height:1.9;letter-spacing:.12em;max-width:620px;text-shadow:0 2px 12px #000}button{font-size:20px;font-weight:700;border:0;border-radius:999px;padding:16px 34px;background:linear-gradient(#ff5252,#c62828);color:#fff;box-shadow:0 8px 30px #0008;cursor:pointer}
 #card{display:none}#char{width:min(21vw,105px);animation:bounce 1s ease-in-out infinite alternate;filter:drop-shadow(0 16px 18px #0009)}
 #y2026{transition:transform 1s ease-in,opacity 1s}
@@ -19,7 +19,7 @@ const who=name&&name!=='index.html'?name:'朋友';
 document.getElementById('to1').textContent=who+'，準備好未？';
 document.getElementById('to2').textContent=who+'，新年快樂！';
 const blessings=['身體健康，心想事成，不勞而獲，無本生利！','新一年笑口常開，好運連連，事事順利！','願你2027眼裡有光，心裡有夢，步步高升！','財源廣進，平安喜樂，家人朋友都健康快樂！','新一年食得好、瞓得好、玩得開心，煩惱全走！','中六合彩頭獎，環遊世界唔使諗！'];
-document.getElementById('bless').textContent=blessings[Math.floor(Math.random()*blessings.length)];
+document.getElementById('bless').innerHTML=blessings[Math.floor(Math.random()*blessings.length)].split('，').join('<br>');
 const c=document.getElementById('fw'),x=c.getContext('2d');let ps=[],rockets=[];
 function size(){c.width=innerWidth;c.height=innerHeight}addEventListener('resize',size);size();
 function burst(n=1){for(let i=0;i<n;i++)rockets.push({x:Math.random()*c.width*.9+c.width*.05,y:c.height,vy:-(Math.random()*3+9),ty:Math.random()*c.height*.45+50,h:Math.random()*360})}
